@@ -1,0 +1,11 @@
+{
+    "resultado": "ROLLBACK executado com sucesso",
+    "erro_simulado": "Falha simulada antes do COMMIT -- o INSERT acima deve ser desfeito.",
+    "id_tentado": 30013,
+    "contagem_antes": 30003,
+    "contagem_durante_transacao": 30004,
+    "contagem_depois_rollback": 30003,
+    "diferenca": 0,
+    "invariante_ok": true,
+    "interpretacao": "O INSERT foi desfeito: contagem_antes == contagem_depois. O WAL registrou a operação e o rollback, garantindo consistência mesmo sem COMMIT."
+}

@@ -1,0 +1,23 @@
+                                                                QUERY PLAN                                                                 
+-------------------------------------------------------------------------------------------------------------------------------------------
+ Limit  (cost=132.03..132.15 rows=50 width=40) (actual time=1.500..1.571 rows=50 loops=1)
+   Buffers: shared hit=85 read=6
+   ->  Sort  (cost=132.03..132.28 rows=99 width=40) (actual time=1.498..1.555 rows=50 loops=1)
+         Sort Key: departure_at
+         Sort Method: top-N heapsort  Memory: 30kB
+         Buffers: shared hit=85 read=6
+         ->  Bitmap Heap Scan on flights  (cost=18.67..128.75 rows=99 width=40) (actual time=0.365..1.061 rows=1042 loops=1)
+               Recheck Cond: ((origin_iata = ANY ('{GRU,CGH}'::bpchar[])) AND (destination_iata = ANY ('{SDU,GIG}'::bpchar[])) AND (departure_at >= now()) AND (departure_at <= (now() + '30 days'::interval)))
+               Filter: (available_seats > 0)
+               Rows Removed by Filter: 2
+               Heap Blocks: exact=80
+               Buffers: shared hit=82 read=6
+               ->  Bitmap Index Scan on idx_flights_route_departure  (cost=0.00..18.65 rows=101 width=0) (actual time=0.298..0.349 rows=1044 loops=1)
+                     Index Cond: ((origin_iata = ANY ('{GRU,CGH}'::bpchar[])) AND (destination_iata = ANY ('{SDU,GIG}'::bpchar[])) AND (departure_at >= now()) AND (departure_at <= (now() + '30 days'::interval)))
+                     Buffers: shared hit=2 read=6
+ Planning:
+   Buffers: shared hit=179 read=3
+ Planning Time: 1.764 ms
+ Execution Time: 1.666 ms
+(19 rows)
+

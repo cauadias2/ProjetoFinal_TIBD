@@ -1,0 +1,13 @@
+             name             | setting | unit |                                        short_desc                                        
+------------------------------+---------+------+------------------------------------------------------------------------------------------
+ archive_mode                 | on      |      | Allows archiving of WAL files using "archive_command".
+ archive_timeout              | 60      | s    | Sets the amount of time to wait before forcing a switch to the next WAL file.
+ checkpoint_completion_target | 0.9     |      | Time spent flushing dirty buffers during checkpoint, as fraction of checkpoint interval.
+ effective_cache_size         | 524288  | 8kB  | Sets the planner's assumption about the total size of the data caches.
+ max_connections              | 100     |      | Sets the maximum number of concurrent connections.
+ shared_buffers               | 16384   | 8kB  | Sets the number of shared memory buffers used by the server.
+ synchronous_commit           | on      |      | Sets the current transaction's synchronization level.
+ wal_level                    | replica |      | Sets the level of information written to the WAL.
+ work_mem                     | 4096    | kB   | Sets the maximum memory to be used for query workspaces.
+(9 rows)
+

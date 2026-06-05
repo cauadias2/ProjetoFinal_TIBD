@@ -1,0 +1,40 @@
+
+Disparo de 30 reservas simultâneas
+Quarto: 1 | Período: 2027-03-05 → 2027-03-10
+Esperado: apenas 1 reserva confirmada (201), demais = 409
+
+Resultados: 1 confirmadas / 29 conflitos / 0 outros
+
+✅ OK: apenas 1 reserva confirmada — sem conflito de datas.
+
+Detalhe por requisição:
+{'idx': 0, 'status': 201, 'ms': 48.1, 'body': {'id': 20004}}
+{'idx': 1, 'status': 409, 'ms': 57.4, 'body': {'detail': 'Quarto indisponível no intervalo solicitado'}}
+{'idx': 2, 'status': 409, 'ms': 47.6, 'body': {'detail': 'Quarto indisponível no intervalo solicitado'}}
+{'idx': 3, 'status': 409, 'ms': 96.8, 'body': {'detail': 'Quarto indisponível no intervalo solicitado'}}
+{'idx': 4, 'status': 409, 'ms': 48.2, 'body': {'detail': 'Quarto indisponível no intervalo solicitado'}}
+{'idx': 5, 'status': 409, 'ms': 49.0, 'body': {'detail': 'Quarto indisponível no intervalo solicitado'}}
+{'idx': 6, 'status': 409, 'ms': 96.2, 'body': {'detail': 'Quarto indisponível no intervalo solicitado'}}
+{'idx': 7, 'status': 409, 'ms': 49.8, 'body': {'detail': 'Quarto indisponível no intervalo solicitado'}}
+{'idx': 8, 'status': 409, 'ms': 97.9, 'body': {'detail': 'Quarto indisponível no intervalo solicitado'}}
+{'idx': 9, 'status': 409, 'ms': 95.7, 'body': {'detail': 'Quarto indisponível no intervalo solicitado'}}
+{'idx': 10, 'status': 409, 'ms': 95.5, 'body': {'detail': 'Quarto indisponível no intervalo solicitado'}}
+{'idx': 11, 'status': 409, 'ms': 94.4, 'body': {'detail': 'Quarto indisponível no intervalo solicitado'}}
+{'idx': 12, 'status': 409, 'ms': 95.6, 'body': {'detail': 'Quarto indisponível no intervalo solicitado'}}
+{'idx': 13, 'status': 409, 'ms': 75.2, 'body': {'detail': 'Quarto indisponível no intervalo solicitado'}}
+{'idx': 14, 'status': 409, 'ms': 93.6, 'body': {'detail': 'Quarto indisponível no intervalo solicitado'}}
+{'idx': 15, 'status': 409, 'ms': 51.6, 'body': {'detail': 'Quarto indisponível no intervalo solicitado'}}
+{'idx': 16, 'status': 409, 'ms': 93.4, 'body': {'detail': 'Quarto indisponível no intervalo solicitado'}}
+{'idx': 17, 'status': 409, 'ms': 93.2, 'body': {'detail': 'Quarto indisponível no intervalo solicitado'}}
+{'idx': 18, 'status': 409, 'ms': 96.1, 'body': {'detail': 'Quarto indisponível no intervalo solicitado'}}
+{'idx': 19, 'status': 409, 'ms': 93.4, 'body': {'detail': 'Quarto indisponível no intervalo solicitado'}}
+{'idx': 20, 'status': 409, 'ms': 96.6, 'body': {'detail': 'Quarto indisponível no intervalo solicitado'}}
+{'idx': 21, 'status': 409, 'ms': 96.2, 'body': {'detail': 'Quarto indisponível no intervalo solicitado'}}
+{'idx': 22, 'status': 409, 'ms': 56.1, 'body': {'detail': 'Quarto indisponível no intervalo solicitado'}}
+{'idx': 23, 'status': 409, 'ms': 97.2, 'body': {'detail': 'Quarto indisponível no intervalo solicitado'}}
+{'idx': 24, 'status': 409, 'ms': 96.1, 'body': {'detail': 'Quarto indisponível no intervalo solicitado'}}
+{'idx': 25, 'status': 409, 'ms': 95.0, 'body': {'detail': 'Quarto indisponível no intervalo solicitado'}}
+{'idx': 26, 'status': 409, 'ms': 97.0, 'body': {'detail': 'Quarto indisponível no intervalo solicitado'}}
+{'idx': 27, 'status': 409, 'ms': 95.6, 'body': {'detail': 'Quarto indisponível no intervalo solicitado'}}
+{'idx': 28, 'status': 409, 'ms': 95.8, 'body': {'detail': 'Quarto indisponível no intervalo solicitado'}}
+{'idx': 29, 'status': 409, 'ms': 94.2, 'body': {'detail': 'Quarto indisponível no intervalo solicitado'}}

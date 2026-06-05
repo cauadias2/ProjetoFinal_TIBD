@@ -1,0 +1,57 @@
+
+════════════════════════════════════════════════════════════
+  TESTE SEM CONTROLE DE CONCORRÊNCIA — deve causar overbooking
+════════════════════════════════════════════════════════════
+  Voo alvo   : 2
+  Vagas reais: 5
+  Threads    : 20  (todas tentam reservar 1 assento)
+════════════════════════════════════════════════════════════
+
+Estado ANTES: {'available_seats': 5, 'total_seats': 180, 'reservas_confirmadas': 0}
+
+────────────────────────────────────────────────────────────
+Resultado por thread:
+────────────────────────────────────────────────────────────
+  Thread 00  ✅  {'thread': 0, 'status': 'CONFIRMADO', 'reserva_id': 30012, 'vagas_lidas_no_momento': 5}
+  Thread 01  ✅  {'thread': 1, 'status': 'CONFIRMADO', 'reserva_id': 30010, 'vagas_lidas_no_momento': 5}
+  Thread 02  ❌  {'thread': 2, 'status': 'ERRO', 'detalhe': 'new row for relation "flights" violates check constraint "flights_check2"\nDETAIL:  Failing row contains (2, AD0002, SDU, GRU, 2026-06-06 20:53:03.462587+00, 2026-06-06 21:53:03.462587+00, 180, -1, 292.00).\n'}
+  Thread 03  ❌  {'thread': 3, 'status': 'ERRO', 'detalhe': 'new row for relation "flights" violates check constraint "flights_check2"\nDETAIL:  Failing row contains (2, AD0002, SDU, GRU, 2026-06-06 20:53:03.462587+00, 2026-06-06 21:53:03.462587+00, 180, -1, 292.00).\n'}
+  Thread 04  ✅  {'thread': 4, 'status': 'CONFIRMADO', 'reserva_id': 30008, 'vagas_lidas_no_momento': 5}
+  Thread 05  ❌  {'thread': 5, 'status': 'ERRO', 'detalhe': 'new row for relation "flights" violates check constraint "flights_check2"\nDETAIL:  Failing row contains (2, AD0002, SDU, GRU, 2026-06-06 20:53:03.462587+00, 2026-06-06 21:53:03.462587+00, 180, -1, 292.00).\n'}
+  Thread 06  ❌  {'thread': 6, 'status': 'ERRO', 'detalhe': 'new row for relation "flights" violates check constraint "flights_check2"\nDETAIL:  Failing row contains (2, AD0002, SDU, GRU, 2026-06-06 20:53:03.462587+00, 2026-06-06 21:53:03.462587+00, 180, -1, 292.00).\n'}
+  Thread 07  ❌  {'thread': 7, 'status': 'ERRO', 'detalhe': 'new row for relation "flights" violates check constraint "flights_check2"\nDETAIL:  Failing row contains (2, AD0002, SDU, GRU, 2026-06-06 20:53:03.462587+00, 2026-06-06 21:53:03.462587+00, 180, -1, 292.00).\n'}
+  Thread 08  ❌  {'thread': 8, 'status': 'ERRO', 'detalhe': 'new row for relation "flights" violates check constraint "flights_check2"\nDETAIL:  Failing row contains (2, AD0002, SDU, GRU, 2026-06-06 20:53:03.462587+00, 2026-06-06 21:53:03.462587+00, 180, -1, 292.00).\n'}
+  Thread 09  ❌  {'thread': 9, 'status': 'ERRO', 'detalhe': 'new row for relation "flights" violates check constraint "flights_check2"\nDETAIL:  Failing row contains (2, AD0002, SDU, GRU, 2026-06-06 20:53:03.462587+00, 2026-06-06 21:53:03.462587+00, 180, -1, 292.00).\n'}
+  Thread 10  ❌  {'thread': 10, 'status': 'ERRO', 'detalhe': 'new row for relation "flights" violates check constraint "flights_check2"\nDETAIL:  Failing row contains (2, AD0002, SDU, GRU, 2026-06-06 20:53:03.462587+00, 2026-06-06 21:53:03.462587+00, 180, -1, 292.00).\n'}
+  Thread 11  ✅  {'thread': 11, 'status': 'CONFIRMADO', 'reserva_id': 30011, 'vagas_lidas_no_momento': 5}
+  Thread 12  ❌  {'thread': 12, 'status': 'ERRO', 'detalhe': 'new row for relation "flights" violates check constraint "flights_check2"\nDETAIL:  Failing row contains (2, AD0002, SDU, GRU, 2026-06-06 20:53:03.462587+00, 2026-06-06 21:53:03.462587+00, 180, -1, 292.00).\n'}
+  Thread 13  ❌  {'thread': 13, 'status': 'ERRO', 'detalhe': 'new row for relation "flights" violates check constraint "flights_check2"\nDETAIL:  Failing row contains (2, AD0002, SDU, GRU, 2026-06-06 20:53:03.462587+00, 2026-06-06 21:53:03.462587+00, 180, -1, 292.00).\n'}
+  Thread 14  ❌  {'thread': 14, 'status': 'ERRO', 'detalhe': 'new row for relation "flights" violates check constraint "flights_check2"\nDETAIL:  Failing row contains (2, AD0002, SDU, GRU, 2026-06-06 20:53:03.462587+00, 2026-06-06 21:53:03.462587+00, 180, -1, 292.00).\n'}
+  Thread 15  ✅  {'thread': 15, 'status': 'CONFIRMADO', 'reserva_id': 30009, 'vagas_lidas_no_momento': 5}
+  Thread 16  ❌  {'thread': 16, 'status': 'ERRO', 'detalhe': 'new row for relation "flights" violates check constraint "flights_check2"\nDETAIL:  Failing row contains (2, AD0002, SDU, GRU, 2026-06-06 20:53:03.462587+00, 2026-06-06 21:53:03.462587+00, 180, -1, 292.00).\n'}
+  Thread 17  ❌  {'thread': 17, 'status': 'ERRO', 'detalhe': 'new row for relation "flights" violates check constraint "flights_check2"\nDETAIL:  Failing row contains (2, AD0002, SDU, GRU, 2026-06-06 20:53:03.462587+00, 2026-06-06 21:53:03.462587+00, 180, -1, 292.00).\n'}
+  Thread 18  ❌  {'thread': 18, 'status': 'ERRO', 'detalhe': 'new row for relation "flights" violates check constraint "flights_check2"\nDETAIL:  Failing row contains (2, AD0002, SDU, GRU, 2026-06-06 20:53:03.462587+00, 2026-06-06 21:53:03.462587+00, 180, -1, 292.00).\n'}
+  Thread 19  ❌  {'thread': 19, 'status': 'ERRO', 'detalhe': 'new row for relation "flights" violates check constraint "flights_check2"\nDETAIL:  Failing row contains (2, AD0002, SDU, GRU, 2026-06-06 20:53:03.462587+00, 2026-06-06 21:53:03.462587+00, 180, -1, 292.00).\n'}
+
+────────────────────────────────────────────────────────────
+RESUMO DO TESTE
+────────────────────────────────────────────────────────────
+  Threads totais          : 20
+  Vagas disponíveis (real): 5
+  Confirmadas (app)       : 5
+  Sem vaga (app)          : 0
+  Erros                   : 15
+  Duração total           : 118 ms
+────────────────────────────────────────────────────────────
+  Estado DEPOIS no banco  : {'available_seats': 0, 'total_seats': 180, 'reservas_confirmadas': 5}
+  Reservas confirmed      : 5
+  available_seats final   : 0
+────────────────────────────────────────────────────────────
+
+  ✅ Overbooking NÃO ocorreu nesta rodada.
+  Tente aumentar --workers ou --vagas 1 para forçar a race condition.
+
+════════════════════════════════════════════════════════════
+
+  Banco resetado para o estado inicial.
+

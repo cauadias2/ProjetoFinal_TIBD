@@ -1,0 +1,47 @@
+
+============================================================
+CENÁRIO 1: READ COMMITTED — Non-Repeatable Read
+============================================================
+
+    T1: UPDATE flights SET price = 9999 WHERE id = 1  (não commita ainda)
+    T2: SELECT price FROM flights WHERE id = 1          --> vê valor original
+    T1: COMMIT
+    T2: SELECT price FROM flights WHERE id = 1          --> vê novo valor (9999)
+    Conclusão: T2 leu valores DIFERENTES dentro da mesma transação.
+    
+[T2] 1ª leitura: 500.00
+[T1] UPDATE feito, aguardando T2 fazer 1ª leitura...
+[T1] COMMIT feito.
+[T2] 2ª leitura: 9999.00
+
+⚠️  Non-Repeatable Read confirmado: 500.00 → 9999.00
+
+============================================================
+CENÁRIO 2: REPEATABLE READ — leituras estáveis
+============================================================
+
+    T1: UPDATE flights SET price = 7777 WHERE id = 1; COMMIT
+    T2 (REPEATABLE READ): lê price antes e depois do commit de T1
+    Esperado: T2 vê o MESMO valor nas duas leituras (snapshot no início)
+    
+[T2] 1ª leitura: 500.00
+[T1] UPDATE + auto-commit feito.
+[T2] 2ª leitura: 500.00
+
+✅ REPEATABLE READ ok: ambas as leituras = 500.00
+
+============================================================
+CENÁRIO 3: SERIALIZABLE — Phantom Read
+============================================================
+
+    T1 e T2 usam SERIALIZABLE.
+    T1: lê voos com available_seats > 0 e insere uma reserva
+    T2: faz o mesmo simultaneamente
+    Esperado: uma delas recebe SerializationFailure (40001)
+    
+[T1] COMMIT
+[T2] ⚠️  SerializationFailure — rollback automático
+
+=== RESULTADOS ===
+  T1: COMMIT OK
+  T2: SERIALIZATION FAILURE (40001) — rollback

@@ -1,0 +1,18 @@
+                                                                                                             QUERY PLAN                                                                                                             
+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ Limit  (cost=407.28..407.41 rows=50 width=40) (actual time=5.338..5.407 rows=50 loops=1)
+   Buffers: shared hit=107
+   ->  Sort  (cost=407.28..407.53 rows=99 width=40) (actual time=5.336..5.388 rows=50 loops=1)
+         Sort Key: departure_at
+         Sort Method: top-N heapsort  Memory: 30kB
+         Buffers: shared hit=107
+         ->  Seq Scan on flights  (cost=0.00..404.00 rows=99 width=40) (actual time=0.022..4.659 rows=1042 loops=1)
+               Filter: ((origin_iata = ANY ('{GRU,CGH}'::bpchar[])) AND (destination_iata = ANY ('{SDU,GIG}'::bpchar[])) AND (available_seats > 0) AND (departure_at >= now()) AND (departure_at <= (now() + '30 days'::interval)))
+               Rows Removed by Filter: 8958
+               Buffers: shared hit=104
+ Planning:
+   Buffers: shared hit=126
+ Planning Time: 1.506 ms
+ Execution Time: 5.494 ms
+(14 rows)
+
