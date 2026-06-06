@@ -221,6 +221,7 @@ app/
   requirements.txt
   testes/
     testeConcorrencia.py
+    testeConcorrenciaHotel.py
     TesteFalhaTransacao.py
     testeIsolamento.py
     testeOverbooking.py
@@ -237,6 +238,7 @@ backups/
 docs/
   explain(resultados)   resultados dos testes feitos
   relatorio.pdf         PDF do relatório técnico
+.gitignore
 docker-compose.yml
 ```
 
