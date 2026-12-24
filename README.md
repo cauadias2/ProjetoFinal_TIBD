@@ -1,9 +1,5 @@
 # BookingHub
 
-Trabalho final de **Técnicas de Implementação de Banco de Dados**
-Curso: Sistemas de Informação  
-Centro Universitário Católica de Quixadá (Unicatólica)
-
 Plataforma de reservas de **hotéis e voos** com PostgreSQL 17, FastAPI e psycopg2 (sem ORM).
 
 ---
